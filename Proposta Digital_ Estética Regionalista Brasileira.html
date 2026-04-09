@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Desenvolvimento: Ecossistema Digital de Portfólio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Kalam:wght@300;400;700&display=swap');
+
+        :root {
+            --terra: #6B4423;
+            --azul: #1A2844;
+            --ouro: #FFD700;
+            --vermelho: #8B3A1A;
+            --paper: #F4F1EA;
+        }
+
+        body {
+            font-family: 'Courier Prime', monospace;
+            background-color: var(--paper);
+            color: var(--azul);
+            overflow-x: hidden;
+        }
+
+        .font-script {
+            font-family: 'Kalam', cursive;
+        }
+
+        .paper-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .pattern-xilo {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40' fill='%236B4423' fill-opacity='0.1'/%3E%3C/svg%3E");
+        }
+
+        .cordel-border {
+            border: 6px solid var(--azul);
+            position: relative;
+        }
+
+        .cordel-border::before {
+            content: '';
+            position: absolute;
+            top: -12px; left: -12px; right: -12px; bottom: -12px;
+            border: 2px dashed var(--vermelho);
+            pointer-events: none;
+        }
+
+        .zigzag-border {
+            background: linear-gradient(135deg, var(--azul) 25%, transparent 25%), 
+                        linear-gradient(225deg, var(--azul) 25%, transparent 25%);
+            background-size: 20px 20px;
+            height: 10px;
+            width: 100%;
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: revealUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes revealUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+
+        .card-shadow {
+            box-shadow: 12px 12px 0px var(--azul);
+        }
+    </style>
+</head>
+<body>
+    <div class="relative min-h-screen">
+        <div class="fixed inset-0 paper-texture z-50"></div>
+
+        <!-- Global Cordel Header -->
+        <header class="fixed top-0 left-0 w-full z-40 px-6 py-4 bg-[var(--paper)] border-b-4 border-[var(--azul)] flex justify-between items-center">
+            <div class="text-sm font-bold tracking-tighter bg-[var(--azul)] text-[var(--paper)] px-3 py-1">09 ABRIL 2026</div>
+            <div class="flex items-center gap-6">
+                <span class="text-xs font-bold uppercase hidden md:block">PROPOSTA DE DESENVOLVIMENTO</span>
+                <a href="#" id="nav-cta-budget" class="text-sm font-bold border-2 border-[var(--azul)] px-4 py-1 hover:bg-[var(--azul)] hover:text-white transition-all">ORÇAMENTO</a>
+            </div>
+        </header>
+
+        <main class="relative z-10">
+            
+            <!-- Hero Section -->
+            <section class="min-h-screen flex flex-col justify-center px-6 md:px-12 lg:px-24 pt-20 pb-20 pattern-xilo">
+                <div class="max-w-6xl mx-auto w-full">
+                    <div class="inline-block bg-[var(--vermelho)] text-white px-6 py-2 mb-8 rotate-[-2deg] reveal-up">
+                        <span class="text-lg font-bold uppercase tracking-widest">Documento Estratégico</span>
+                    </div>
+                    
+                    <div class="relative reveal-up stagger-1">
+                        <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.85] text-[var(--azul)] uppercase mb-4">
+                            Ecossistema<br>
+                            <span class="text-[var(--vermelho)]">Digital</span> de<br>
+                            Portfólio
+                        </h1>
+                        <div class="absolute -right-4 -top-8 w-32 h-32 md:w-48 md:h-48 rotate-12 opacity-80">
+                             <iconify-icon icon="mdi:sun-wireless" class="text-[var(--ouro)] text-full w-full h-full"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 flex flex-col md:flex-row gap-12 items-start reveal-up stagger-2">
+                        <div class="max-w-lg">
+                            <p class="text-xl font-bold border-l-8 border-[var(--azul)] pl-6 py-2 leading-relaxed">
+                                Criado especialmente para <span class="bg-[var(--ouro)] px-2">Lak Shamra</span>.
+                                Uma identidade brasileira para um cinema que pulsa.
+                            </p>
+                        </div>
+                        <div class="flex-1 flex justify-center md:justify-end">
+                            <div class="font-script text-3xl md:text-5xl text-[var(--terra)] -rotate-3 select-none">
+                                "Arte é o que nos move"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 01: O Objetivo -->
+            <section class="py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-[var(--azul)] text-white relative overflow-hidden">
+                <!-- Decorative Tribal SVG Background -->
+                <div class="absolute inset-0 opacity-10">
+                    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <pattern id="tribal" width="100" height="100" patternUnits="userSpaceOnUse">
+                            <path d="M0 50 L50 0 L100 50 L50 100 Z" fill="none" stroke="white" stroke-width="2" />
+                        </pattern>
+                        <rect width="100%" height="100%" fill="url(#tribal)" />
+                    </svg>
+                </div>
+
+                <div class="max-w-6xl mx-auto relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                        <div class="cordel-border p-8 bg-[var(--paper)] text-[var(--azul)] transform rotate-1">
+                             <h2 class="text-4xl font-bold uppercase mb-6">01 — O Manifesto</h2>
+                             <p class="text-lg leading-relaxed mb-6 italic font-bold">
+                                "Transformar sua trajetória profissional e seus projetos culturais em uma experiência digital imersiva."
+                             </p>
+                             <div class="h-1 w-full bg-[var(--vermelho)] mb-6"></div>
+                             <p class="leading-relaxed">
+                                Buscamos criar uma plataforma que conte a história por trás de cada frame. No mercado cultural, a credibilidade nasce da autenticidade.
+                             </p>
+                        </div>
+                        <div class="flex flex-col gap-8">
+                            <div class="text-3xl font-bold uppercase border-b-4 border-[var(--ouro)] pb-4">Não é apenas um site.</div>
+                            <p class="text-xl text-neutral-300">
+                                É uma ferramenta de captação, uma prestação de contas visual e um palco digital pronto para qualquer edital ou contrato internacional.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 02: Pilares -->
+            <section class="py-24 md:py-32 px-6 md:px-12 lg:px-24">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl md:text-7xl font-bold uppercase text-[var(--terra)] mb-4">Pilares do Projeto</h2>
+                    <div class="flex justify-center gap-2">
+                        <div class="w-12 h-3 bg-[var(--vermelho)]"></div>
+                        <div class="w-12 h-3 bg-[var(--azul)]"></div>
+                        <div class="w-12 h-3 bg-[var(--ouro)]"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Pilar 1 -->
+                    <div class="bg-[var(--vermelho)] text-white p-8 card-shadow border-4 border-[var(--azul)] group transition-transform hover:-translate-y-2">
+                        <iconify-icon icon="material-symbols:movie-edit-outline" class="text-6xl mb-6"></iconify-icon>
+                        <h3 class="text-2xl font-bold uppercase mb-4">Showreel Dinâmico</h3>
+                        <p class="text-sm leading-relaxed opacity-90">Destaque principal para o seu vídeo de melhores momentos com alma e velocidade.</p>
+                    </div>
+                    <!-- Pilar 2 -->
+                    <div class="bg-[var(--ouro)] text-[var(--azul)] p-8 card-shadow border-4 border-[var(--azul)] group transition-transform hover:-translate-y-2">
+                        <iconify-icon icon="material-symbols:folder-open-rounded" class="text-6xl mb-6"></iconify-icon>
+                        <h3 class="text-2xl font-bold uppercase mb-4">Case de Projetos</h3>
+                        <p class="text-sm leading-relaxed font-bold">Páginas ricas com fichas técnicas, prêmios e memórias de set.</p>
+                    </div>
+                    <!-- Pilar 3 -->
+                    <div class="bg-[var(--azul)] text-white p-8 card-shadow border-4 border-[var(--azul)] group transition-transform hover:-translate-y-2">
+                        <iconify-icon icon="material-symbols:account-balance" class="text-6xl mb-6"></iconify-icon>
+                        <h3 class="text-2xl font-bold uppercase mb-4">Foco em Cultura</h3>
+                        <p class="text-sm leading-relaxed opacity-90">Preparado para Leis de Incentivo, facilitando clipping e auditorias visuais.</p>
+                    </div>
+                    <!-- Pilar 4 -->
+                    <div class="bg-[var(--paper)] text-[var(--azul)] p-8 card-shadow border-4 border-[var(--azul)] group transition-transform hover:-translate-y-2">
+                        <iconify-icon icon="material-symbols:smartphone-outline" class="text-6xl mb-6"></iconify-icon>
+                        <h3 class="text-2xl font-bold uppercase mb-4">Mobile First</h3>
+                        <p class="text-sm leading-relaxed font-bold">Leve seu portfólio no bolso para reuniões presenciais de impacto.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 03: Escopo -->
+            <section class="py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-[var(--paper)]">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex items-center gap-4 mb-16">
+                        <div class="h-[2px] flex-1 bg-[var(--azul)]"></div>
+                        <h2 class="text-4xl font-bold uppercase text-center">Escopo Técnico</h2>
+                        <div class="h-[2px] flex-1 bg-[var(--azul)]"></div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Item 1 -->
+                        <div class="border-4 border-[var(--azul)] p-6 bg-white flex flex-col md:flex-row md:items-center gap-6 group hover:bg-[var(--ouro)] transition-colors">
+                            <span class="text-2xl font-bold bg-[var(--azul)] text-white w-12 h-12 flex items-center justify-center">01</span>
+                            <div class="flex-1">
+                                <h4 class="text-xl font-bold uppercase">Landing Page de Impacto</h4>
+                                <p class="text-sm opacity-80">Design inspirado em cartazes de cinema brasileiro.</p>
+                            </div>
+                        </div>
+                        <!-- Item 2 -->
+                        <div class="border-4 border-[var(--azul)] p-6 bg-white flex flex-col md:flex-row md:items-center gap-6 group hover:bg-[var(--ouro)] transition-colors">
+                            <span class="text-2xl font-bold bg-[var(--azul)] text-white w-12 h-12 flex items-center justify-center">02</span>
+                            <div class="flex-1">
+                                <h4 class="text-xl font-bold uppercase">Gestão de Portfólio</h4>
+                                <p class="text-sm opacity-80">Sistema simples para você atualizar seus próprios filmes.</p>
+                            </div>
+                        </div>
+                        <!-- Item 3 -->
+                        <div class="border-4 border-[var(--azul)] p-6 bg-white flex flex-col md:flex-row md:items-center gap-6 group hover:bg-[var(--ouro)] transition-colors">
+                            <span class="text-2xl font-bold bg-[var(--azul)] text-white w-12 h-12 flex items-center justify-center">03</span>
+                            <div class="flex-1">
+                                <h4 class="text-xl font-bold uppercase">Otimização SEO</h4>
+                                <p class="text-sm opacity-80">Apareça quando produtores buscarem por talentos regionais.</p>
+                            </div>
+                        </div>
+                        <!-- Item 4 -->
+                        <div class="border-4 border-[var(--azul)] p-6 bg-white flex flex-col md:flex-row md:items-center gap-6 group hover:bg-[var(--ouro)] transition-colors">
+                            <span class="text-2xl font-bold bg-[var(--azul)] text-white w-12 h-12 flex items-center justify-center">04</span>
+                            <div class="flex-1">
+                                <h4 class="text-xl font-bold uppercase">Botão WhatsApp Direct</h4>
+                                <p class="text-sm opacity-80">Facilidade para fechar novos negócios instantaneamente.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 04: Cronograma -->
+            <section class="py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-[var(--terra)] text-white">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-5xl font-bold uppercase mb-16 italic">Cronograma de Produção</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="border-2 border-white p-6">
+                            <div class="text-[var(--ouro)] text-sm font-bold mb-4">SEMANA 1</div>
+                            <h4 class="text-lg font-bold uppercase mb-2">Alinhamento</h4>
+                            <p class="text-xs opacity-70">Briefing e estrutura da identidade visual.</p>
+                        </div>
+                        <div class="border-2 border-white p-6">
+                            <div class="text-[var(--ouro)] text-sm font-bold mb-4">SEMANA 2-3</div>
+                            <h4 class="text-lg font-bold uppercase mb-2">Criação</h4>
+                            <p class="text-xs opacity-70">Design das telas e montagem técnica.</p>
+                        </div>
+                        <div class="border-2 border-white p-6">
+                            <div class="text-[var(--ouro)] text-sm font-bold mb-4">SEMANA 4</div>
+                            <h4 class="text-lg font-bold uppercase mb-2">Refino</h4>
+                            <p class="text-xs opacity-70">Ajustes finais e testes de velocidade.</p>
+                        </div>
+                        <div class="bg-[var(--ouro)] text-[var(--azul)] p-6">
+                            <div class="text-[var(--vermelho)] text-sm font-bold mb-4">ENTREGA</div>
+                            <h4 class="text-lg font-bold uppercase mb-2">Lançamento</h4>
+                            <p class="text-xs font-bold">Publicação e treinamento de uso.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 05: Investimento -->
+            <section class="py-24 md:py-32 px-6 md:px-12 lg:px-24 text-center pattern-xilo">
+                <div class="max-w-3xl mx-auto cordel-border bg-white p-12">
+                    <h2 class="text-4xl font-bold uppercase mb-8 text-[var(--vermelho)]">Investimento Total</h2>
+                    <div class="text-7xl md:text-8xl font-bold text-[var(--azul)] mb-4 tracking-tighter">
+                        R$ <span class="text-[var(--vermelho)]">3.200</span>
+                    </div>
+                    <div class="font-script text-2xl text-[var(--terra)] mb-12 italic">
+                        Valor referente ao projeto completo
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left border-t-4 border-[var(--azul)] pt-12">
+                        <div>
+                            <h5 class="font-bold uppercase mb-2">Pagamento</h5>
+                            <p class="text-sm">50% no início (entrada) e 50% na entrega final.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-bold uppercase mb-2">Facilidade</h5>
+                            <p class="text-sm">Parcelamento sob consulta via boleto ou cartão.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-16">
+                        <a href="#" id="cta-approve-regional" class="inline-flex items-center gap-4 bg-[var(--azul)] text-white px-12 py-6 text-xl font-bold uppercase hover:bg-[var(--vermelho)] transition-all card-shadow">
+                            FECHAR PROPOSTA
+                            <iconify-icon icon="material-symbols:arrow-right-alt-rounded"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="py-12 px-6 bg-[var(--azul)] text-white text-center">
+                <p class="text-xs font-bold uppercase tracking-[0.5em]">CULTURA . CINEMA . DESIGN BRASILEIRO</p>
+                <p class="mt-4 text-[10px] opacity-40 italic font-mono">© 2026 Estúdio Criativo Audiovisual — Produzido em Terra Brasilis</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-up');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section > div').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
